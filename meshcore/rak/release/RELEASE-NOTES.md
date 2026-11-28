@@ -8,6 +8,8 @@ Pre-release builds of the pull requests listed in the [README](../README.md#upst
 | `MeshCore-dev-b278ae82-RAK_4631_repeater_ethernet.uf2` / `.zip` | MeshCore `pr/ethernet-ota` `b278ae82` (on `dev` `b3466741`), `pio run -e RAK_4631_repeater_ethernet` |
 | `eth_dfu_upload.py` | OTAFIX `pr/ethernet-dfu` `tools/eth_dfu_upload.py` |
 
+Note: the firmware was built from `b278ae82`. When I opened the PRs I folded one commit into another, so that tree is now commit [`bac1b234`](https://github.com/jpdborgna/MeshCore/commit/bac1b234) on branch `ethernet-ota` of my fork: the same code, file for file.
+
 Checksums: `SHA256SUMS`.
 
 No password on the network console, and no signature check on updates: trusted networks only. Keep USB as your way back.

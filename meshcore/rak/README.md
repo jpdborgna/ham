@@ -84,7 +84,7 @@ You don't need this to finish the setup: the node already works. This is how you
 
 The hosted site, https://config.meshcore.io, can't do this. The node speaks plain, unencrypted WebSocket, and browsers don't let HTTPS pages use that. The node also refuses pages from anywhere but your own computer, so a website you visit can't reconfigure it. So you run a copy of the same tool locally. Nothing gets installed; it's just a folder served on your computer.
 
-1. Get the tool with the Ethernet changes: [config tool branch: link once published]. No git? Use GitHub's **Code → Download ZIP** and unzip it.
+1. Get the tool with the Ethernet changes: [`jpdborgna/config.meshcore.io`, branch `ethernet-ota`](https://github.com/jpdborgna/config.meshcore.io/tree/ethernet-ota) (or `git clone -b ethernet-ota https://github.com/jpdborgna/config.meshcore.io.git`). No git? Use GitHub's **Code → Download ZIP** and unzip it.
 2. In that folder, start a local server and leave the window open:
    - **Linux / macOS:** `python3 -m http.server 8000 --bind 127.0.0.1`
    - **Windows:** `py -m http.server 8000 --bind 127.0.0.1`
@@ -144,7 +144,7 @@ For updates, there's no room in flash for a second copy of the firmware, so the 
 
 **Bootloader** (needs `arm-none-eabi-gcc`, e.g. `sudo apt install gcc-arm-none-eabi`):
 ```
-git clone --recurse-submodules <bootloader branch: link once published>
+git clone --recurse-submodules -b ethernet-dfu https://github.com/jpdborgna/Adafruit_nRF52_Bootloader_OTAFIX.git
 cd Adafruit_nRF52_Bootloader_OTAFIX
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
@@ -154,7 +154,7 @@ make BOARD=wiscore_rak4631_ethernet_board all
 
 **Firmware:**
 ```
-git clone <MeshCore branch: link once published>
+git clone -b ethernet-ota https://github.com/jpdborgna/MeshCore.git
 cd MeshCore
 python3 -m venv .venv && . .venv/bin/activate
 pip install platformio
@@ -164,17 +164,17 @@ pio run -e RAK_4631_repeater_ethernet
 
 ## Upstream status
 
-Everything is proposed upstream; until it's merged, the links point at my branches.
+Everything is proposed upstream. Until it's merged, use the binaries from the release or build from my forks: [MeshCore](https://github.com/jpdborgna/MeshCore/tree/ethernet-ota) (`ethernet-ota`), [bootloader](https://github.com/jpdborgna/Adafruit_nRF52_Bootloader_OTAFIX/tree/ethernet-dfu) (`ethernet-dfu`), [config tool](https://github.com/jpdborgna/config.meshcore.io/tree/ethernet-ota) (`ethernet-ota`).
 
 | Project | Change | Status |
 |---|---|---|
 | MeshCore | Ethernet CLI: fix a buffer over-read when a line fills the buffer | [#3980](https://github.com/meshcore-dev/MeshCore/pull/3980) |
 | MeshCore | Ethernet CLI: refuse lines that don't fit the buffer | [#3981](https://github.com/meshcore-dev/MeshCore/pull/3981) |
-| MeshCore | WebSocket access to the CLI | [issue + PR: link] |
-| MeshCore | `eth.ota` | [PR: link], after the bootloader is released |
-| OTAFIX | Build requirements | [PR: link] |
-| OTAFIX | Ethernet update mode | [PR: link] |
-| Config tool | Network connection; update over Ethernet | [issue: link] |
+| MeshCore | WebSocket access to the CLI | issue [#3983](https://github.com/meshcore-dev/MeshCore/issues/3983), PR [#3985](https://github.com/meshcore-dev/MeshCore/pull/3985) |
+| MeshCore | `eth.ota` | [#3986](https://github.com/meshcore-dev/MeshCore/pull/3986), waits for the bootloader |
+| OTAFIX | Build requirements | [#65](https://github.com/oltaco/Adafruit_nRF52_Bootloader_OTAFIX/pull/65) |
+| OTAFIX | Ethernet update mode | [#66](https://github.com/oltaco/Adafruit_nRF52_Bootloader_OTAFIX/pull/66) |
+| Config tool | Network connection; update over Ethernet | [#6](https://github.com/meshcore-dev/config.meshcore.io/pull/6), [#7](https://github.com/meshcore-dev/config.meshcore.io/pull/7) |
 
 ---
 
