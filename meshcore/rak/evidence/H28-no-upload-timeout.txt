@@ -1,0 +1,5 @@
+2026-11-27. telnet eth.ota -> OK - rebooting into Ethernet update mode, 192.168.0.40:8024 (01:07:51)
+No upload. Polled telnet "ver" every ~7 s.
+firmware answered after 315 s (01:13:06): v1.18.0 (Build: 15 Oct 2026)
+(= 300 s timeout + firmware boot and DHCP + polling interval)
+PASS

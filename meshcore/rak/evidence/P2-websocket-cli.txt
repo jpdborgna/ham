@@ -1,0 +1,32 @@
+2026-11-27. firmware-pr-2-websocket-cli.uf2 (pr/ethernet-websocket-cli ffcf4490, md5 06ef7cc51f91e6e8095660b3a0a679a3), UF2 drive.
+--- Telnet 192.168.0.40:23
+  -> v1.18.0 (Build: 15 Oct 2026)
+  -> ETH: 192.168.0.40:23 ws:8023
+  (200 x 'A') -> ERR: line too long
+  -> v1.18.0 (Build: 15 Oct 2026)
+  (get prv.key) -> ERR: serial console only
+--- WebSocket ws://192.168.0.40:8023, Origin http://localhost:8000 (python client)
+HTTP/1.1 101 Switching Protocols
+  ver -> v1.18.0 (Build: 15 Oct 2026)
+  eth.status -> ETH: 192.168.0.40:23 ws:8023
+  (200 x 'A') -> ERR: line too long
+  ver -> v1.18.0 (Build: 15 Oct 2026)
+  get prv.key -> ERR: serial console only
+--- Config tool http://localhost:8000 (config 197cbef), Network 192.168.0.40 (reported by user)
+  settings loaded; console "ver" -> v1.18.0 (Build: 15 Oct 2026); Reboot -> reconnected by itself
+PASS
+
+--- Re-check 2026-11-27 03:37 on pr/ethernet-websocket-cli 4e3ced1f (private-key block removed), UF2 install
+Telnet: ver OK; eth.status -> ETH: 192.168.0.40:23 ws:8023; get prv.key -> the key (128 hex chars; not recorded);
+        (200 x 'A') -> ERR: line too long; ver OK
+WebSocket: get prv.key -> the key; (200 x 'A') -> ERR: line too long; ver OK
+Config tool and reboot/reconnect not re-run (no change in that code). PASS
+
+=== Re-check 2026-11-27: config tool Network connection after removing TelnetFilter ===
+Config tool pr/ethernet-ota 85183de (pr/network-connection 9131087), served on http://localhost:8000,
+hard-refreshed. Firmware on the node: final pr/ethernet-ota tree. Network -> 192.168.0.40, console
+(reported by tester, pasted):
+> ver
+v1.18.0 (Build: 15 Oct 2026)
+>
+Result: PASS

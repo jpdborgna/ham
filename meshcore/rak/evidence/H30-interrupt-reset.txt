@@ -1,0 +1,10 @@
+2026-11-27. Interrupted upload, then a single reset press.
+01:42:41 eth.ota (telnet) + tools/eth_dfu_upload.py; 01:42:56 upload killed (SIGTERM) at 154/973 progress marks (app erased).
+01:42:58 popup "PRESS RESET ONCE"; user pressed reset once when it appeared (confirmed by user).
+  An upload started by the script at 01:42:58 was cut at 01:43:11 by that reset (exit 1).
+01:43:31 ping OK, TCP 8024 open, telnet 23 refused: back in Ethernet update mode at the same address, no firmware.
+upload: Device programmed. exit 0 (01:44:05); back: ETH: 192.168.0.40:23 ws:8023 ota:8024
+(Two earlier attempts, 01:33 and 01:37, don't count: the upload finished before the test script could interrupt it,
+ because of buffered output and SIGINT being ignored by a background job. The node just ran the new firmware; the
+ reset only restarted it.)
+PASS

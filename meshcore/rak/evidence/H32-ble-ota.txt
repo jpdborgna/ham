@@ -1,0 +1,10 @@
+2026-11-27. Bluetooth OTA on bootloader -g29d0437, phone app: Nordic nRF Device Firmware Update, package firmware-ethernet.zip.
+02:07:56 telnet "start ota" -> OK - mac: C4:40:64:xx:xx:xx (redacted)
+First attempt: the phone went to sleep during the update; the app came back as if nothing had been done.
+  Node state then: ping OK; telnet 23, WebSocket 8023 and 8024 refused; USB serial open hung; Windows still listed
+  the firmware's USB device (VID_239A PID_8029) - most likely a stale entry (inferred, not verified).
+  App scan showed "4631_DFU" (the firmware advertises "RAK4631_OTA", so this was the bootloader's BLE DFU mode,
+  waiting for the package).
+Retry: selected 4631_DFU, same zip, phone kept awake -> app "completed".
+02:17:47 telnet: v1.18.0 (Build: 15 Oct 2026); ETH: 192.168.0.40:23 ws:8023 ota:8024
+PASS (an interrupted Bluetooth update leaves the node waiting in the bootloader's Bluetooth mode; a retry finishes it)

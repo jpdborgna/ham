@@ -1,0 +1,21 @@
+2026-11-27. Regular OTAFIX bootloader installed by UF2 over the Ethernet one, then back.
+02:19:57 copied update-wiscore_rak4631_board_bootloader-0.9.2-OTAFIX2.3-BP1.4_nosd.uf2 (official release) to E:
+INFO_UF2.TXT: UF2 Bootloader 0.9.2-OTAFIX2.3-BP1.4 ... Model: WisBlock RAK4631 Board ... Date: Aug 19 2026
+(after a bootloader UF2 the node stays on the drive; one reset press starts the firmware, as the guide says)
+Firmware (46278403) boots: v1.18.0 (Build: 15 Oct 2026); eth.status -> ETH: 192.168.0.40:23 ws:8023 ota:no-bootloader
+eth.ota -> ERR: bootloader has no Ethernet update support; next command answers at once; 8024 refused;
+  stats-core uptime_secs 41 (counting from the reset press): no reboot
+Config tool (0a73147), Network, Update over Ethernet -> (pasted by user)
+  "This device's bootloader can't do Ethernet updates
+   Ethernet updates need the Ethernet version of the OTAFIX bootloader. Install it once over USB (double-press reset and
+   copy its update-*.uf2 file to the drive that appears), then try again. Bluetooth OTA ("Start OTA") still works with the
+   current bootloader.
+   Details: "Firmware update over Ethernet" in the README.   (README is a link to README.md; works)
+   Ethernet updates have only been tested on a RAK4631 with a RAK13800 (W5100S) Ethernet module."
+Back to the Ethernet bootloader:
+02:30:44 drive E: (INFO_UF2: 0.9.2-OTAFIX2.3-BP1.4); copied ...-10-g29d0437_nosd.uf2; 02:30:56 done
+INFO_UF2 after: UF2 Bootloader 0.9.2-OTAFIX2.3-BP1.4-10-g29d0437
+First press was a double press (user, by habit) -> stayed on the drive, as expected. Single press ->
+firmware (installed before both swaps) boots: v1.18.0 (Build: 15 Oct 2026); ETH: 192.168.0.40:23 ws:8023 ota:8024
+(This also covers "existing firmware still boots after a bootloader change", which was skipped in H22.)
+PASS

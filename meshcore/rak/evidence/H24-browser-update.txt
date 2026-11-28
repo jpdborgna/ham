@@ -1,0 +1,4 @@
+2026-11-27. Config tool http://localhost:8000 (197cbef), Network 192.168.0.40, Info & Actions -> Update over Ethernet,
+C:\test\firmware-ethernet.zip -> Start update. Reported by user: progress, "Device programmed", reconnected by itself.
+PASS
+  (197cbef; 0a73147 differs only in the wording of one warning line in the dialog and README)

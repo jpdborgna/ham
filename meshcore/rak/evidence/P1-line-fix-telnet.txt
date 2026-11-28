@@ -1,0 +1,11 @@
+2026-11-27. firmware-pr-1-line-fix.uf2 (pr/ethernet-cli-line-fix b9afb1d0, md5 687d55d44aac227d12d2283e81e2ac93), copied to the UF2 drive.
+Telnet 192.168.0.40:23: ver; then 200 x 'A' + CRLF; then ver; eth.status.
+MeshCore Repeater CLI
+  -> v1.18.0 (Build: 15 Oct 2026)
+  -> ETH: 192.168.0.40:23
+--- 200-character line:
+  -> Unknown command        (first 158 chars, buffer full -> completed line)
+  -> Unknown command        (remaining 42 chars)
+  -> v1.18.0 (Build: 15 Oct 2026)
+  -> ETH: 192.168.0.40:23
+PASS

@@ -1,0 +1,7 @@
+2026-11-27. Run by the user. telnet eth.ota, then
+tools/eth_dfu_upload.py 192.168.0.40 /mnt/c/test/TEST-bootloader-package-must-be-refused.zip
+-> nordicsemi ... get_ack_nr ... serial.serialutil.SerialException: read failed: socket disconnected
+-> "Upload FAILED. If the device was already being updated it stays in Ethernet DFU mode: ..."
+telnet right after: MeshCore Repeater CLI; eth.status -> ETH: 192.168.0.40:23 ws:8023 ota:8024
+(firmware back without the 5-minute wait; ota:8024 = the Ethernet bootloader's marker is still found)
+PASS

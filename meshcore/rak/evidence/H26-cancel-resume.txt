@@ -1,0 +1,5 @@
+2026-11-27. Config tool 0a73147, Network 192.168.0.40. Update over Ethernet with firmware-ethernet.zip; Cancel while the
+progress bar was moving -> confirmation shown, confirmed; then header "Resume update", same zip -> Device programmed,
+node back. Reported by user: "all good"; asked about the cancel: "a very nice pop up" asking to confirm (text not captured).
+  after:   -> ETH: 192.168.0.40:23 ws:8023 ota:8024
+PASS

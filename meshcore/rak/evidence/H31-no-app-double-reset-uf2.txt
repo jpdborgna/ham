@@ -1,0 +1,10 @@
+2026-11-27. No valid firmware (interrupted upload), then double reset -> UF2 drive; recovered by copying firmware-ethernet.uf2.
+01:53:52 eth.ota + upload; 01:54:07 upload killed at 152/973 progress marks (app erased)
+telnet 23: connection refused (no firmware); RAK4631 drive before the popup: none
+01:54:11 popup "DOUBLE-PRESS RESET"; user double-pressed; user watched Windows: the drive appeared after the double press
+01:54:16 Drive E:\  UF2 Bootloader 0.9.2-OTAFIX2.3-BP1.4-10-g29d0437
+01:54:16 copying C:\test\firmware-ethernet.uf2 ... 01:54:41 done
+firmware: v1.18.0 (Build: 15 Oct 2026); ETH: 192.168.0.40:23 ws:8023 ota:8024
+Also checked: in Ethernet update mode the node shows no USB device at all (no drive appears by itself).
+(A first run at 01:48 recovered the same way, but its timestamps were not reliable, so it was repeated.)
+PASS

@@ -1,0 +1,23 @@
+2026-11-27. Final firmware (46278403) + bootloader -g29d0437. Uploader: fresh venv from the bootloader repo requirements.txt
+(adafruit-nrfutil 0.5.3.post16), tools/eth_dfu_upload.py from pr/ethernet-dfu 29d0437, package C:\test\firmware-ethernet.zip.
+--- Telnet, "eth.ota " (trailing space)
+  -> OK - rebooting into Ethernet update mode, 192.168.0.40:8024
+  Upgrading target on socket://192.168.0.40:8024 ... Activating new firmware / Device programmed.   exit 0, 33.6 s
+  back: ETH: 192.168.0.40:23 ws:8023 ota:8024
+--- WebSocket, "eth.ota"
+  -> OK - rebooting into Ethernet update mode, 192.168.0.40:8024
+  Device programmed.  exit 0;  back: ETH: 192.168.0.40:23 ws:8023 ota:8024
+--- USB serial COM12, "eth.ota"
+  (reply not captured: the reboot closed the port before the read) -> node entered update mode
+  Device programmed.  exit 0;  back: ETH: 192.168.0.40:23 ws:8023 ota:8024
+--- LoRa after the updates
+  advert -> OK - Advert sent
+  get radio -> 910.5250244,62.5,7,5
+  stats-radio -> {"noise_floor":-110,"last_rssi":-5,"last_snr":-23.50,"tx_air_secs":0,"rx_air_secs":0}
+  stats-packets -> {"recv":0,"sent":2,"flood_tx":1,"direct_tx":1,"flood_rx":0,"direct_rx":0,"recv_errors":0}
+  00:37 advert again; a second node (the user's raki1, phone app) was active nearby. Then:
+  stats-packets -> {"recv":2,"sent":5,"flood_tx":4,"direct_tx":1,"flood_rx":2,"direct_rx":0,"recv_errors":0}
+  stats-radio -> {"noise_floor":-110,"last_rssi":-44,"last_snr":12.25,"tx_air_secs":1,"rx_air_secs":0}
+  -> received 2 flood packets (-44 dBm, SNR 12.25) and repeated them: LoRa receive and transmit work.
+  The user then pinged this repeater from raki1 (phone app): "ping success". End-to-end LoRa confirmed from a second device.
+PASS

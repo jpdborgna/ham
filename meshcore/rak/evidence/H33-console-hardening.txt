@@ -1,0 +1,22 @@
+2026-11-27. Final firmware firmware-ethernet.uf2 (pr/ethernet-ota 46278403) on bootloader -g29d0437.
+--- Telnet 192.168.0.40:23
+  get prv.key -> ERR: serial console only
+  (200 x 'A') -> ERR: line too long
+  ver -> v1.18.0 (Build: 15 Oct 2026)
+--- WebSocket 192.168.0.40:8023
+  get prv.key -> ERR: serial console only
+  (200 x 'A') -> ERR: line too long
+  ver -> v1.18.0 (Build: 15 Oct 2026)
+--- USB serial COM12 (USB\VID_239A&PID_8029)
+  ver -> v1.18.0 (Build: 15 Oct 2026)
+  get prv.key -> the key (128 hex chars; not recorded)
+PASS
+
+--- Re-run 2026-11-27 ~03:20 after the private-key block was removed (decision: owner needs get/set over Ethernet)
+Firmware pr/ethernet-ota a9b217b4 (on pr/ethernet-websocket-cli 4e3ced1f), installed over Ethernet (eth.ota + eth_dfu_upload.py, exit 0).
+Telnet:    eth.status -> ETH: 192.168.0.40:23 ws:8023 ota:8024
+           get prv.key -> the key (128 hex chars; not recorded)
+           (200 x 'A') -> ERR: line too long;  ver -> v1.18.0 (Build: 15 Oct 2026)
+WebSocket: get prv.key -> the key (128 hex chars);  (200 x 'A') -> ERR: line too long;  ver OK
+Telnet:    set prv.key <the same key> -> OK, reboot to apply! New pubkey: <same>; get prv.key and get public.key unchanged
+PASS (new expectation: the key can be read and set over the network; long lines still refused)

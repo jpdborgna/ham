@@ -1,0 +1,9 @@
+2026-11-27. Config tool (197cbef), Update over Ethernet, picked C:\test\TEST-non-ethernet-firmware-DO-NOT-INSTALL.zip. Reported by user:
+  "TEST-non-ethernet-firmware-DO-NOT-INSTALL.zip (463 KB firmware)
+   This firmware doesn't look like an Ethernet build: after installing it the node will no longer be reachable over the network."
+  "Upload anyway" checkbox, unchecked; Start update greyed out (not-allowed cursor). Ticking it enables Start update.
+  Not uploaded.
+PASS
+Wording changed right after this test (config 0a73147); the user confirmed the new text: "Only upload an Ethernet build (its name ends in _ethernet, like RAK_4631_repeater_ethernet), or the node will drop off the network."
+  Re-checked: user reloaded and confirmed the new line shows in the dialog.
+  (197cbef; 0a73147 differs only in the wording of one warning line in the dialog and README)

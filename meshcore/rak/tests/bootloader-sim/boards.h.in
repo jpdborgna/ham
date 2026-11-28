@@ -1,0 +1,18 @@
+#ifndef MOCK_BOARDS_H
+#define MOCK_BOARDS_H
+#include <stdint.h>
+#include <stdbool.h>
+#include <stddef.h>
+#define _PINNUM(port, pin) ((port) * 32 + (pin))
+#define RX_PIN_NUMBER 0
+#define TX_PIN_NUMBER 0
+#define CTS_PIN_NUMBER 0
+#define RTS_PIN_NUMBER 0
+#define HWFC 1
+#define UART_BAUDRATE_BAUDRATE_Baud115200 0x01D7E000UL
+enum { STATE_BOOTLOADER_STARTED = 0, STATE_USB_MOUNTED, STATE_USB_UNMOUNTED, STATE_FACTORY_RESET_STARTED, STATE_FACTORY_RESET_FINISHED, STATE_WRITING_STARTED, STATE_WRITING_FINISHED, STATE_BLE_CONNECTED, STATE_BLE_DISCONNECTED };
+#define PRINTF(...)
+#define PRINT_HEX(x)
+void led_state(uint32_t state);
+bool is_ota(void);
+uint32_t board_millis(void);

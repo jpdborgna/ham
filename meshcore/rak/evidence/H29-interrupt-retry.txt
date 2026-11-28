@@ -1,0 +1,18 @@
+2026-11-27. Part 1: interrupted upload (SIGINT = Ctrl+C), then retry.
+telnet eth.ota -> OK - rebooting into Ethernet update mode, 192.168.0.40:8024
+tools/eth_dfu_upload.py started, SIGINT after 15 s: exit 1, 156 of 973 progress marks sent.
+  "Upload FAILED. If the device was already being updated it stays in Ethernet DFU mode: check the connection and run this again."
+telnet 23 right after: connection refused (no firmware; node waiting in update mode)
+retry: Device programmed. exit 0; back: ETH: 192.168.0.40:23 ws:8023 ota:8024
+Part 1 PASS
+
+Part 2: Ethernet cable pulled mid-upload, then retry (node on battery + USB).
+01:29:26 upload start; 01:29:45 popup "UNPLUG ETHERNET NOW" at 328/973 marks; cable pulled
+01:29:49 upload FAILED at 456/973 ("Target is not in DFU mode ... stays in Ethernet DFU mode: ... run this again")
+01:29:55 popup "PLUG IT BACK IN"; cable back
+after replug: ping OK, telnet 23 refused (no firmware, waiting in update mode, same address)
+retry: Device programmed. exit 0 (01:30:50); back: ETH: 192.168.0.40:23 ws:8023 ota:8024
+(Two earlier attempts at 01:20 don't count: the cable came out before any block was sent. Update mode survived that
+ pull too, and the upload after the replug succeeded.)
+Part 2 PASS
+PASS

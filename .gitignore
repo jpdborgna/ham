@@ -1,0 +1,4 @@
+# Binaries are published as a GitHub release, not committed
+meshcore/rak/release/*.uf2
+meshcore/rak/release/*.zip
+meshcore/rak/release/eth_dfu_upload.py
